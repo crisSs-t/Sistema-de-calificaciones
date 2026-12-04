@@ -200,7 +200,7 @@ public class Main {
                 }
                 break;
 
-            case 8:
+            case 8: 
                 System.out.println("Introduce el nombre: ");
                 nombre = sc.nextLine();
                 try {  
