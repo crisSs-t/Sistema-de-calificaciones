@@ -1,0 +1,17 @@
+[ {
+  "nombre" : "Ana",
+  "edad" : 20,
+  "ciclo" : "DAM"
+}, {
+  "nombre" : "Pedro",
+  "edad" : 22,
+  "ciclo" : "DAW"
+}, {
+  "nombre" : "Carlos",
+  "edad" : 25,
+  "ciclo" : "ASIR"
+}, {
+  "nombre" : "Cristian",
+  "edad" : 20,
+  "ciclo" : "DAM"
+} ]

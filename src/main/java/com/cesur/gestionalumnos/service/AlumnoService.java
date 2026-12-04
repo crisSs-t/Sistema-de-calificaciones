@@ -1,0 +1,70 @@
+package com.cesur.gestionalumnos.service;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+
+import com.cesur.gestionalumnos.model.Alumno;
+import com.cesur.gestionalumnos.repository.AlumnoJsonRepository;
+import com.cesur.gestionalumnos.repository.AlumnoRepository;
+
+public class AlumnoService {
+    
+    private AlumnoRepository repository;
+    private AlumnoJsonRepository jsonRepository;
+
+    public AlumnoService(AlumnoRepository repository,AlumnoJsonRepository jsonRepository) {
+        this.repository = repository;
+        this.jsonRepository = jsonRepository;
+    }
+
+    public void registrarAlumno(String nombre, int edad, String ciclo) throws IOException {
+
+         Alumno alumno = new Alumno(nombre, edad, ciclo);
+         repository.guardar(alumno);
+
+    }
+
+    public ArrayList<Alumno> listarAlumnos() throws IOException {
+
+        return repository.obtenerTodos();
+        
+    }
+
+    public ArrayList<Alumno> buscarPorNombre(String nombre) throws IOException {
+
+        return repository.buscarPorNombre(nombre);
+    }
+
+    public boolean eliminarPorNombre(String nombre) throws IOException {
+
+
+        return repository.eliminarPorNombre(nombre);
+    }
+
+    public void exportarAlumnos(Path ruta) throws IOException {
+
+        ArrayList<Alumno> alumnos = repository.obtenerTodos();
+
+        jsonRepository.escribir(ruta, alumnos);
+
+    }
+
+    public void importarAlumnos(Path ruta) throws IOException {
+
+        ArrayList<Alumno> alumnos = jsonRepository.leer(ruta);
+        repository.guardarTodos(alumnos);
+
+
+    }
+
+    public void importarYReemplazarAlumnos(Path ruta) throws IOException {
+
+        ArrayList<Alumno> alumnos = jsonRepository.leer(ruta);
+        repository.sobrescribirTodos(alumnos);
+
+    }
+
+}
+
+

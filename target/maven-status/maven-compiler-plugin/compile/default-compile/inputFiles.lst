@@ -1,0 +1,5 @@
+/home/cristiangs/VSCode/Java/AccesoADatos/SistemaDeGestionDeAlumnos/src/main/java/com/cesur/gestionalumnos/Main.java
+/home/cristiangs/VSCode/Java/AccesoADatos/SistemaDeGestionDeAlumnos/src/main/java/com/cesur/gestionalumnos/model/Alumno.java
+/home/cristiangs/VSCode/Java/AccesoADatos/SistemaDeGestionDeAlumnos/src/main/java/com/cesur/gestionalumnos/repository/AlumnoJsonRepository.java
+/home/cristiangs/VSCode/Java/AccesoADatos/SistemaDeGestionDeAlumnos/src/main/java/com/cesur/gestionalumnos/repository/AlumnoRepository.java
+/home/cristiangs/VSCode/Java/AccesoADatos/SistemaDeGestionDeAlumnos/src/main/java/com/cesur/gestionalumnos/service/AlumnoService.java
