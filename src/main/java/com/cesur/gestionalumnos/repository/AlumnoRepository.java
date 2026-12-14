@@ -86,6 +86,22 @@ public class AlumnoRepository {
         return coincidentes;
     }
 
+    public ArrayList<Alumno> buscarPorCiclo(String nombre) throws IOException {
+
+        ArrayList<Alumno> alumno = obtenerTodos();
+        ArrayList<Alumno> coincidentes = new ArrayList<>();
+
+        for (Alumno e : alumno) {
+
+            String compare = e.getCiclo();
+            if (compare.toLowerCase().contains(nombre.toLowerCase())) {
+                coincidentes.add(e);
+            }   
+        }
+        
+        return coincidentes;
+    }
+
     public boolean eliminarPorNombre(String nombre) throws IOException {
 
         ArrayList<Alumno> alumnos = obtenerTodos();

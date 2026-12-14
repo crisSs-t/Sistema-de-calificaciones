@@ -65,6 +65,13 @@ public class AlumnoService {
 
     }
 
+    public void exportarPorCiclo(Path ruta, String dato) throws IOException {
+        
+        ArrayList<Alumno> alumnos = repository.buscarPorCiclo(dato);
+        jsonRepository.escribir(ruta, alumnos);
+
+    }
+
 }
 
 

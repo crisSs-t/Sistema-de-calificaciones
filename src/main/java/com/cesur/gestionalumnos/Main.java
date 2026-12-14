@@ -31,14 +31,16 @@ public class Main {
             "4. Eliminar alumno\n" +
             "5. Exportar alumnos a JSON\n" +
             "6. Importar alumnos desde JSON\n" +
-            "7. Buscar alumnos por ciclo formativo: " +
-            "8. Modificar datos de alumno" +
-            ". Salir\n" +
+            "7. Buscar alumnos por ciclo formativo\n" +
+            "8. Modificar datos de alumno\n" +
+            "9. Exportar alumnos de un ciclo a JSON\n" +
+            "10. Mostrar estadisticas\n" +
+            "0. Salir\n" +
             "\nSelecciona una opcion: ");
         
         option = sc.nextInt();
         sc.nextLine();
-        if (option > 9) {
+        if (option > 10) {
             System.out.println("Opcion no disponible: Seleccione una opción disponible");
             continue;
         }
@@ -224,17 +226,76 @@ public class Main {
                             break;
                         }
                     }
-                    
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
+                break;
 
             case 9:
+                System.out.println("Introduce el ciclo formativo: ");
+                ciclo = sc.nextLine();
+                System.out.println("Introduce la ruta del archivo JSON: ");
+                nombreArchivo = sc.nextLine();
+                rutaJson = Path.of(nombreArchivo);
+                try {
+                    service.exportarPorCiclo(rutaJson, ciclo);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } 
+                System.out.println("Alumnos exportados correctamente");
+                break;
+
+            case 10:
+                try {
+                    List<Alumno> alumnos = service.listarAlumnos();
+                    int size = alumnos.size();
+                    if (size == 0) {
+                        System.out.println("No existen alumnos registrados");
+                        break;
+                    }
+                    float edadMedia = 0;
+                    int edadMax = 0;
+                    int edadMin = 0;
+                    String alumnoMax = "";
+                    String alumnoMin = "";
+                    for (Alumno i : alumnos) {
+                        int edadAl = i.getEdad();
+                        if (edadMedia == 0) {
+                            edadMax = edadAl;
+                            edadMin = edadAl;
+                        }
+                        edadMedia += edadAl;
+                        if (edadAl > edadMax) {
+                            edadMax = edadAl;
+                            alumnoMax = i.toString();
+                        }
+                        if (i.getEdad() < edadMin) {
+                            edadMin = edadAl;
+                            alumnoMin = i.toString();
+                        }
+                    }
+                    System.out.println(
+                        "\nTotal de alumnos: " + size +
+                        "\nEdad media: " + (float)(edadMedia/size) +
+                        "\n" +
+                        "\nAlumno de mayor edad:" +
+                        "\n" + alumnoMax +
+                        "\n" +
+                        "\nAlumno de menor edad:" +
+                        "\n" + alumnoMin
+                    );
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                break;
+
+            case 0:
                 System.out.println("¡Hasta la próxima!");
                 break;
 
         }
-        } while (option != 9);
+        } while (option != 10);
     }   
     
 }
