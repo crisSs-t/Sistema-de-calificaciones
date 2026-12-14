@@ -35,12 +35,12 @@ public class Main {
             "8. Modificar datos de alumno\n" +
             "9. Exportar alumnos de un ciclo a JSON\n" +
             "10. Mostrar estadisticas\n" +
-            "0. Salir\n" +
+            "11. Salir\n" +
             "\nSelecciona una opcion: ");
         
         option = sc.nextInt();
         sc.nextLine();
-        if (option > 10) {
+        if (option > 11) {
             System.out.println("Opcion no disponible: Seleccione una opción disponible");
             continue;
         }
@@ -290,12 +290,12 @@ public class Main {
                 }
                 break;
 
-            case 0:
+            case 11:
                 System.out.println("¡Hasta la próxima!");
                 break;
 
         }
-        } while (option != 10);
+        } while (option != 11);
     }   
     
 }
