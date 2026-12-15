@@ -1,0 +1,7 @@
+# Comentarios empiezan con #
+.class
+.jar
+
+# Que estan en la carpeta #
+target/
+.vscode/
